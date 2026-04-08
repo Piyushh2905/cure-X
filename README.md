@@ -1,123 +1,195 @@
-🏥 CureX — AI-Powered Medical Web Application
+# CureX — AI-Powered Medical Web Application
 
-CureX is an AI-driven medical assistant web application built with Django. It combines Large Language Model (LLM) capabilities with practical clinical tools to help users understand symptoms, check drug interactions, receive AI-generated medical guidance, and stay informed with the latest medical news — all within a single, unified platform.
+CureX is an AI-driven medical assistant web application built with Django. It combines large language model (LLM) capabilities with practical clinical tools to help users understand symptoms, check drug interactions, receive AI-generated medical guidance, and stay informed with the latest medical news — all within a single, unified platform.
 
-📑 Table of Contents
-Overview
-Features
-Tech Stack
-Project Structure
-Getting Started
-Usage
-Disclaimer
-Contributing
-License
-🔍 Overview
+---
 
-CureX is designed to make preliminary medical information more accessible to users through an intelligent and interactive web platform. It integrates multiple modules such as a conversational AI chatbot, disease prediction system, drug interaction checker, community forum, and medical news aggregator into a single Django-based application.
+## Table of Contents
 
-The goal of CureX is to provide users with quick, understandable, and helpful health-related insights while promoting awareness and early understanding of symptoms.
+- [Overview](#overview)
+- [Features](#features)
+- [Tech Stack](#tech-stack)
+- [Project Structure](#project-structure)
+- [Getting Started](#getting-started)
+  - [Prerequisites](#prerequisites)
+  - [Installation](#installation)
+  - [Environment Variables](#environment-variables)
+  - [Running the Application](#running-the-application)
+- [Usage](#usage)
+- [Disclaimer](#disclaimer)
+- [Contributing](#contributing)
+- [License](#license)
 
-⚠️ Note: This application is intended for educational and informational purposes only and does not replace professional medical advice.
+---
 
-✨ Features
-🤖 AI Medical Chat
-Conversational chatbot powered by LLM
-Answers medical queries in natural language
-Explains symptoms and provides guidance
-🧪 Disease Predictor
-Machine learning-based symptom checker
-Predicts possible diseases based on user input
-Uses trained models stored in ml_models
-💊 Drug Interaction Checker
-Checks interactions between multiple medicines
-Alerts users about harmful combinations
-📰 Medical News Feed
-Displays latest healthcare and medical updates
-Uses external APIs for real-time news
-👥 Community Forum
-Users can ask questions and share experiences
-Peer-to-peer discussions on health topics
-👤 User Accounts
-Registration and login system
-Profile management
-Chat history tracking
-🖼️ Media Support
-Upload and process medical images
-Enhances AI interaction capability
-⚙️ Tech Stack
-Layer	Technology
-Backend	Django (Python)
-Frontend	HTML, CSS, JavaScript
-AI / LLM	LLM API Integration
-Machine Learning	Scikit-learn / Custom Models
-Database	SQLite (default), PostgreSQL (optional)
-Static Handling	Django staticfiles
-🏗️ Project Structure
-curex-ai-medical-app/
+
+## Features
+
+### AI Medical Chat (Conversation)
+A conversational interface powered by an LLM backend that answers general medical questions, explains symptoms, and provides guidance in natural language.
+
+### Disease Predictor
+A machine learning-based symptom checker that predicts possible conditions based on user-provided symptoms, using trained models stored in the `ml_models` directory.
+
+### Drug Interaction Checker
+Users can input multiple medications to check for known drug interactions, helping flag potential contraindications before consulting a physician.
+
+### Medical News Feed
+An aggregated feed of the latest medical and health news, keeping users informed on current developments in medicine and healthcare.
+
+### Community Forum
+A peer-to-peer discussion space where users can post questions, share experiences, and engage with others on health-related topics.
+
+### User Accounts
+Full user authentication system supporting registration, login, profile management, and conversation history.
+
+### Media & Image Support
+Support for uploading and processing medical images as part of AI interactions.
+
+---
+
+## Tech Stack
+
+| Layer | Technology |
+|---|---|
+| Backend Framework | Django (Python) |
+| Frontend | HTML, CSS, JavaScript (Django Templates) |
+| AI / LLM Integration | LLM module (configured via environment) |
+| Machine Learning | Scikit-learn / custom ML models |
+| Database | SQLite (default); configurable for PostgreSQL |
+| Static Files | Django staticfiles |
+
+---
+
+## Project Structure
+
+```
+curex-ai-powered-web-app/
 |
-|-- accounts/           
-|-- community/          
-|-- conversation/       
-|-- core/               
-|-- drug_interaction/   
-|-- llm/                
-|-- media/              
-|-- mediai/             
-|-- medical_news/       
-|-- ml_models/          
-|-- predictor/          
-|-- static/             
-|-- templates/          
-|-- utils/              
-|-- manage.py           
-|-- requirements.txt    
-🚀 Getting Started
-📌 Prerequisites
-Python 3.9+
-pip
-Git
-Virtual environment (venv/conda)
-⚙️ Installation
-git clone https://github.com/mynkchn/curex-ai-medical-app.git
-cd curex-ai-medical-app
+|-- accounts/           # User authentication, registration, profiles
+|-- community/          # Community forum and discussion threads
+|-- conversation/       # AI chat interface and conversation history
+|-- core/               # Project settings, URLs, WSGI/ASGI config
+|-- drug_interaction/   # Drug interaction checker module
+|-- llm/                # LLM integration and prompt handling
+|-- media/              # User-uploaded media files
+|-- mediai/             # Core AI utility functions
+|-- medical_news/       # Medical news aggregation
+|-- ml_models/          # Trained machine learning model files
+|-- predictor/          # Disease prediction logic and views
+|-- static/             # CSS, JS, and static assets
+|-- templates/          # HTML templates
+|-- utils/              # Shared utility functions
+|-- manage.py           # Django management script
+|-- requirements.txt    # Python dependencies
+```
+
+---
+
+## Getting Started
+
+### Prerequisites
+
+- Python 3.9 or higher
+- pip
+- Git
+- A virtual environment tool (venv or conda)
+
+### Installation
+
+1. Clone the repository:
+
+```bash
+git clone https://github.com/mynkchn/dr.charaka-ai-powered-web-app.git
+cd dr.charaka-ai-powered-web-app
+```
+
+2. Create and activate a virtual environment:
+
+```bash
 python -m venv venv
-source venv/bin/activate      # Windows: venv\Scripts\activate
+source venv/bin/activate        # On Windows: venv\Scripts\activate
+```
+
+3. Install dependencies:
+
+```bash
 pip install -r requirements.txt
+```
+
+4. Apply database migrations:
+
+```bash
 python manage.py migrate
+```
+
+5. Collect static files:
+
+```bash
 python manage.py collectstatic
-🔐 Environment Variables
+```
 
-Create a .env file:
+### Environment Variables
 
-SECRET_KEY=your_secret_key
+Create a `.env` file in the root directory and configure the following variables:
+
+```env
+SECRET_KEY=your_django_secret_key
 DEBUG=True
 ALLOWED_HOSTS=localhost,127.0.0.1
 
+# LLM API Key (e.g., Groq, OpenAI, or other provider)
 LLM_API_KEY=your_llm_api_key
+
+# News API Key (for medical news aggregation)
 NEWS_API_KEY=your_news_api_key
-▶️ Run the App
+```
+
+> Do not commit your `.env` file to version control. Add it to `.gitignore`.
+
+### Running the Application
+
+```bash
 python manage.py runserver
+```
 
-👉 Open: http://127.0.0.1:8000/
+The application will be available at `http://127.0.0.1:8000/`.
 
-🧑‍💻 Usage
-Register or login
-Ask medical questions via chatbot
-Enter symptoms for disease prediction
-Check medicine interactions
-Read medical news
-Participate in community discussions
-⚠️ Disclaimer
+---
 
-CureX is not a substitute for professional medical advice, diagnosis, or treatment. Always consult a qualified healthcare provider. AI-generated responses may not always be accurate.
+## Usage
 
-🤝 Contributing
-Fork the repository
-Create a branch
-Commit changes
-Push to GitHub
-Open a pull request
-📄 License
+1. Register for an account or log in.
+2. Use the chat interface to ask medical questions in plain language.
+3. Navigate to the Disease Predictor to enter symptoms and receive possible condition matches.
+4. Open the Drug Interaction Checker and enter medication names to check for conflicts.
+5. Browse the Medical News section for curated health and medical updates.
+6. Participate in the Community forum to discuss health topics with other users.
 
-This project is open source. Refer to the repository for license details.
+---
+
+## Disclaimer
+
+Cure X is an informational tool and is not a substitute for professional medical advice, diagnosis, or treatment. Always consult a qualified healthcare provider regarding any medical condition or treatment. The AI responses are generated by a language model and may not be accurate, complete, or appropriate for individual medical situations.
+
+---
+
+## Contributing
+
+Contributions are welcome. To contribute:
+
+1. Fork the repository.
+2. Create a new branch: `git checkout -b feature/your-feature-name`
+3. Commit your changes: `git commit -m "Add your feature"`
+4. Push to your branch: `git push origin feature/your-feature-name`
+5. Open a pull request.
+
+Please ensure your code follows existing style conventions and that any new features are documented.
+
+---
+
+## License
+
+This project is open source. Please refer to the repository for licensing details or contact the author for clarification.
+
+---
